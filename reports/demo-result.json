@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "test_review",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "security_review",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "change_review",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "gate",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "packet",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "tests": [
+        {
+          "name": "unit",
+          "status": "pass"
+        },
+        {
+          "name": "integration",
+          "status": "fail"
+        }
+      ],
+      "findings": [
+        {
+          "id": "S1",
+          "severity": "high",
+          "resolved": false
+        }
+      ],
+      "changes": [
+        {
+          "path": "db/schema.sql",
+          "kind": "migration"
+        },
+        {
+          "path": "ui/app.py",
+          "kind": "feature"
+        }
+      ],
+      "rollback_tested": false
+    },
+    "test_review": {
+      "failed": [
+        "integration"
+      ]
+    },
+    "security_review": {
+      "blockers": [
+        "S1"
+      ]
+    },
+    "change_review": {
+      "migration": true,
+      "rollback_tested": false
+    },
+    "gate": {
+      "recommendation": "NO_GO",
+      "reasons": [
+        "Required tests not passing",
+        "Unresolved high-severity findings",
+        "Migration rollback untested"
+      ]
+    },
+    "packet": {
+      "decision": {
+        "recommendation": "NO_GO",
+        "reasons": [
+          "Required tests not passing",
+          "Unresolved high-severity findings",
+          "Migration rollback untested"
+        ]
+      },
+      "deployment_executed": false,
+      "reviewers": [
+        "test",
+        "security",
+        "change"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tests": [
+    {
+      "name": "unit",
+      "status": "pass"
+    },
+    {
+      "name": "integration",
+      "status": "fail"
+    }
+  ],
+  "findings": [
+    {
+      "id": "S1",
+      "severity": "high",
+      "resolved": false
+    }
+  ],
+  "changes": [
+    {
+      "path": "db/schema.sql",
+      "kind": "migration"
+    },
+    {
+      "path": "ui/app.py",
+      "kind": "feature"
+    }
+  ],
+  "rollback_tested": false
+}
